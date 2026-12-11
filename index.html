@@ -1,7 +1,315 @@
-<p>Hello</p>
-<p>我是Senmart神马，这是我的个人网站</p>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senmart · 作品展示</title>
+  <meta name="description" content="Senmart 的个人 AI 作品展示：Sidecar 浏览器侧栏沟通搭档与 SenMusk Harness 本机个人生活助理。" />
+  <meta property="og:title" content="Senmart · 作品展示" />
+  <meta property="og:description" content="把每天遇到的麻烦，做成顺手的 AI 小工具。Sidecar 与 SenMusk Harness 作品展示页。" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#edf2f9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("senmart_theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.dataset.theme = saved;
+        }
+        const lang = localStorage.getItem("senmart_lang");
+        if (lang === "en") {
+          document.documentElement.lang = "en";
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
 
-<ul>
-  <li><a>test1</a></li>
-  <li><a>test2</a></li>
-</ul>
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="主导航">
+      <a class="brand" href="#top">
+        <svg class="brand-glyph" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M5 7C5 5.895 5.895 5 7 5H21.5L17.5 11H11V14.5L5 19.5V7Z" fill="currentColor" />
+          <path d="M27 25C27 26.105 26.105 27 25 27H10.5L14.5 21H21V17.5L27 12.5V25Z" fill="currentColor" />
+          <path d="M12.5 16H19.5" stroke="currentColor" stroke-opacity="0.42" stroke-width="3.2" stroke-linecap="square" />
+        </svg>
+        <span class="brand-name">Senmart</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#sidecar" data-i18n="nav.works">作品</a>
+        <a href="#principles" data-i18n="nav.principles">原则</a>
+        <a href="#contact" data-i18n="nav.contact">联系</a>
+      </div>
+
+      <div class="nav-actions">
+        <button id="lang-toggle" class="icon-pill" type="button" aria-label="Switch language">EN</button>
+        <button id="theme-toggle" class="icon-pill icon-only" type="button" aria-label="切换浅色或深色外观">
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56" />
+          </svg>
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.2 14.4A8.2 8.2 0 1 1 9.6 3.8a6.6 6.6 0 0 0 10.6 10.6Z" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="status-chip">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span data-i18n="hero.status">独立制作 · 持续自用</span>
+      </div>
+      <h1 class="hero-title" data-i18n="hero.title">把每天遇到的麻烦，
+做成顺手的 AI 小工具。</h1>
+      <p class="hero-lead" data-i18n="hero.lead">我是 Senmart。这里放着我平时天天在用的两个作品：一个帮我在网页和聊天里更自然地表达，一个帮我把每天的备忘、安排和开销理顺。源码目前保持私有，这里只做展示。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#sidecar" data-i18n="hero.ctaWorks">看作品</a>
+        <a class="btn btn-glass" href="#contact" data-i18n="hero.ctaContact">约演示或交流</a>
+      </div>
+    </section>
+
+    <section class="works" aria-label="作品列表">
+      <!-- 01 · Sidecar -->
+      <article id="sidecar" class="glass-card work-card work-sidecar">
+        <div class="work-copy">
+          <div class="meta-row">
+            <span class="meta-index" data-i18n="sidecar.index">01 · 浏览器侧栏</span>
+            <span class="meta-badge mono">v0.4.4</span>
+            <span class="meta-badge" data-i18n="common.showcaseOnly">闭源展示</span>
+          </div>
+          <h2 class="work-title">Sidecar</h2>
+          <p class="work-summary" data-i18n="sidecar.summary">开在浏览器侧栏里的沟通搭档，帮你想清怎么说、也像你自己。</p>
+
+          <ul class="feature-list">
+            <li>
+              <h3 data-i18n="sidecar.f1Title">先看懂现场再开口</h3>
+              <p data-i18n="sidecar.f1Desc">读懂当前帖子、评论串或聊天记录，起草中文或双语回复；缺少关键信息时会先反问你，不硬编。</p>
+            </li>
+            <li>
+              <h3 data-i18n="sidecar.f2Title">越改越像你自己</h3>
+              <p data-i18n="sidecar.f2Desc">给几条平时发过的话就能起步，每次手改都会慢慢记住你的语气和分寸，少掉生硬的机器味。</p>
+            </li>
+            <li>
+              <h3 data-i18n="sidecar.f3Title">同屏借几个视角</h3>
+              <p data-i18n="sidecar.f3Desc">刷内容或拿不准怎么回时，可以同时看看不同思路的参谋看法，顺眼就借那个角度重写一版。</p>
+            </li>
+          </ul>
+
+          <div class="fact-strip">
+            <span data-i18n="sidecar.tag1">内容社区与私聊</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span data-i18n="sidecar.tag2">资料留在本机</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span data-i18n="sidecar.tag3">发出前人工核对</span>
+          </div>
+        </div>
+
+        <div class="work-stage">
+          <div class="stage-bar">
+            <div class="seg" role="tablist" aria-label="Sidecar 界面切换">
+              <button class="seg-btn is-active" type="button" role="tab" aria-selected="true" data-shot="sidebar" data-i18n="sidecar.tabSidebar">拟稿与陪逛</button>
+              <button class="seg-btn" type="button" role="tab" aria-selected="false" data-shot="setup" data-i18n="sidecar.tabSetup">上手与设置</button>
+            </div>
+            <button id="zoom-btn" class="text-btn" type="button" data-i18n="sidecar.zoom">查看大图</button>
+          </div>
+
+          <div class="shot-tray" id="shot-tray">
+            <img
+              id="sidecar-shot"
+              class="shot-img is-portrait"
+              src="assets/sidecar-sidebar.png"
+              width="500"
+              height="920"
+              alt="Sidecar 侧栏脱敏截图：上方起草回复，下方展示不同参谋视角"
+            />
+          </div>
+          <p id="sidecar-caption" class="stage-caption" data-i18n="sidecar.capSidebar">真实界面截图（脱敏示例）：上方起草回复，下方按需展开参谋视角</p>
+        </div>
+      </article>
+
+      <!-- 02 · SenMusk Harness -->
+      <article id="harness" class="glass-card work-card work-harness">
+        <div class="work-stage">
+          <div class="mock-window" role="region" aria-label="SenMusk Harness 交互示意">
+            <div class="mock-chrome">
+              <div class="mock-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="mock-chrome-title">SenMusk Harness</span>
+              <span class="mock-pill" data-i18n="harness.demoBadge">可点选示意</span>
+            </div>
+
+            <div class="mock-body">
+              <aside class="mock-sidebar" aria-label="示例页面切换">
+                <div class="mock-group-label" data-i18n="harness.groupDaily">日常管理</div>
+                <button class="mock-nav-btn is-active" type="button" data-pane="inbox" data-i18n="harness.navInbox">备忘录收集箱</button>
+                <button class="mock-nav-btn" type="button" data-pane="today" data-i18n="harness.navToday">今日重点</button>
+                <button class="mock-nav-btn" type="button" data-pane="finance" data-i18n="harness.navFinance">财务与心愿</button>
+                <div class="mock-sidebar-foot" data-i18n="harness.sampleFoot">示例数据</div>
+              </aside>
+
+              <div class="mock-main">
+                <!-- Pane: Inbox -->
+                <div class="mock-pane is-active" data-pane-panel="inbox">
+                  <div class="mock-pane-head">
+                    <span class="mock-pane-title" data-i18n="harness.navInbox">备忘录收集箱</span>
+                    <span class="mock-pane-sub" id="memo-count" data-i18n="harness.memoCount">3 条记录</span>
+                  </div>
+                  <div class="memo-list" id="memo-list"></div>
+                  <form class="memo-form" id="memo-form">
+                    <input
+                      id="memo-input"
+                      type="text"
+                      maxlength="80"
+                      autocomplete="off"
+                      placeholder="记一条试试，回车放入列表…"
+                      data-i18n-placeholder="harness.memoPlaceholder"
+                    />
+                    <button type="submit" data-i18n="harness.memoAdd">记下</button>
+                  </form>
+                </div>
+
+                <!-- Pane: Today -->
+                <div class="mock-pane" data-pane-panel="today">
+                  <div class="mock-pane-head">
+                    <span class="mock-pane-title" data-i18n="harness.navToday">今日重点</span>
+                    <span class="mock-pane-sub" data-i18n="harness.todaySub">一主两备</span>
+                  </div>
+                  <div class="task-block-label" data-i18n="harness.mainLabel">主线一件</div>
+                  <div class="task-list" id="task-main"></div>
+                  <div class="task-block-label" data-i18n="harness.backupLabel">备选两件</div>
+                  <div class="task-list" id="task-backup"></div>
+                  <div class="rhythm-note" data-i18n="harness.rhythmNote">晚间提醒 · 22:30 放慢节奏，少刷屏幕</div>
+                </div>
+
+                <!-- Pane: Finance -->
+                <div class="mock-pane" data-pane-panel="finance">
+                  <div class="mock-pane-head">
+                    <span class="mock-pane-title" data-i18n="harness.navFinance">财务与心愿</span>
+                    <span class="mock-pane-sub" data-i18n="harness.monthLabel">本月概览</span>
+                  </div>
+                  <div class="budget-card">
+                    <div class="budget-label" data-i18n="harness.budgetLabel">本月安心享受余额</div>
+                    <div class="budget-value" data-i18n="harness.budgetValue">¥1,240</div>
+                    <div class="budget-track" aria-hidden="true">
+                      <div class="budget-fill"></div>
+                    </div>
+                    <div class="budget-hint" data-i18n="harness.budgetHint">固定开支已留出，花这笔不用纠结</div>
+                  </div>
+                  <div class="wish-card">
+                    <div class="wish-top">
+                      <span class="wish-rank" data-i18n="harness.wishRank">心愿单 #1</span>
+                      <span class="wish-status" data-i18n="harness.wishStatus">观察满 7 天</span>
+                    </div>
+                    <div class="wish-row">
+                      <span class="wish-name" data-i18n="harness.wishName">无线降噪耳机</span>
+                      <span class="wish-price" data-i18n="harness.wishPrice">¥899</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="stage-caption" data-i18n="harness.caption">界面示意（脱敏示例数据）：可点左侧切换，或在收集箱里试记一条</p>
+        </div>
+
+        <div class="work-copy">
+          <div class="meta-row">
+            <span class="meta-index" data-i18n="harness.index">02 · 桌面工作台</span>
+            <span class="meta-badge" data-i18n="harness.stage">内测版</span>
+            <span class="meta-badge" data-i18n="common.showcaseOnly">闭源展示</span>
+          </div>
+          <h2 class="work-title">SenMusk Harness</h2>
+          <p class="work-summary" data-i18n="harness.summary">装在自己电脑里的个人生活助理，把备忘、安排和开销收进一个安静的界面。</p>
+
+          <ul class="feature-list">
+            <li>
+              <h3 data-i18n="harness.f1Title">想到就记，不用先分类</h3>
+              <p data-i18n="harness.f1Desc">默认打开就是备忘录收集箱，长短想法和图片直接丢进去，后台再按主题帮你归整。</p>
+            </li>
+            <li>
+              <h3 data-i18n="harness.f2Title">只看眼前几件正事</h3>
+              <p data-i18n="harness.f2Desc">每天只留少数重点，配合日程约定和作息提醒，尽量减少满屏待办带来的压力。</p>
+            </li>
+            <li>
+              <h3 data-i18n="harness.f3Title">日常轻巧，模块可插拔</h3>
+              <p data-i18n="harness.f3Desc">生活管理和个人业务分开摆放，平时只开需要的部分；记录全存在本地，带本机解锁保护。</p>
+            </li>
+          </ul>
+
+          <div class="fact-strip">
+            <span data-i18n="harness.tag1">本机运行</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span data-i18n="harness.tag2">数据不离设备</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span data-i18n="harness.tag3">日常与业务分离</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="principles" class="principles" aria-labelledby="principles-heading">
+      <div class="section-head">
+        <h2 id="principles-heading" data-i18n="principles.heading">做东西时守的三条规矩</h2>
+      </div>
+      <div class="principles-grid">
+        <div class="glass-card principle-card">
+          <span class="principle-num mono">01</span>
+          <h3 data-i18n="principles.p1Title">先给自己用</h3>
+          <p data-i18n="principles.p1Desc">两个作品都从每天真实卡住的地方长出来，自己天天在用，顺不顺手第一时间就能发现。</p>
+        </div>
+        <div class="glass-card principle-card">
+          <span class="principle-num mono">02</span>
+          <h3 data-i18n="principles.p2Title">尽量少打扰</h3>
+          <p data-i18n="principles.p2Desc">该安静时闭嘴，缺信息时先问，能一步办完不弹三层菜单，不让工具反过来占满注意力。</p>
+        </div>
+        <div class="glass-card principle-card">
+          <span class="principle-num mono">03</span>
+          <h3 data-i18n="principles.p3Title">数据留本地</h3>
+          <p data-i18n="principles.p3Desc">聊天语气、备忘记录和个人资料都放在自己电脑里，对外只公开界面和设计思路。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-heading">
+      <div class="glass-card contact-card">
+        <h2 id="contact-heading" data-i18n="contact.heading">想看真机演示，或者聊聊合作？</h2>
+        <p class="contact-desc" data-i18n="contact.desc">两个项目目前都在持续自用迭代，源码暂不公开。如果你对这里的思路感兴趣、想看一次演示，或有类似 AI 工作流的定制想法，欢迎找我聊。</p>
+        <div id="contact-actions" class="contact-actions"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <svg class="brand-glyph small" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M5 7C5 5.895 5.895 5 7 5H21.5L17.5 11H11V14.5L5 19.5V7Z" fill="currentColor" />
+        <path d="M27 25C27 26.105 26.105 27 25 27H10.5L14.5 21H21V17.5L27 12.5V25Z" fill="currentColor" />
+        <path d="M12.5 16H19.5" stroke="currentColor" stroke-opacity="0.42" stroke-width="3.2" stroke-linecap="square" />
+      </svg>
+      <span>© 2026 Senmart</span>
+    </div>
+    <span class="footer-note" data-i18n="footer.note">仅作作品展示 · 保留所有权利</span>
+  </footer>
+
+  <!-- Full-screen Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="界面大图预览" hidden>
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="关闭大图">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <!-- Copy Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
