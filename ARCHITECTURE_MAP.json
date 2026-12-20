@@ -1,0 +1,154 @@
+{
+  "root": {
+    "label": "Senmart",
+    "version": "2026.12",
+    "desc": "默认显示英文，记住访客的语言和明暗选择。只有页面样式、示例图片和公开文字。"
+  },
+  "groups": [
+    {
+      "id": "visit",
+      "label": "打开主页",
+      "modules": [
+        {
+          "id": "entry",
+          "label": "自我介绍",
+          "desc": "标题、身份、入口",
+          "leaves": [
+            {
+              "label": "个人简介",
+              "items": [
+                "跨语言工作",
+                "日常工具"
+              ]
+            },
+            {
+              "label": "手记目录",
+              "items": [
+                "三篇经历",
+                "近况"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "locale",
+          "label": "阅读设置",
+          "desc": "只记住主题和语言",
+          "leaves": [
+            {
+              "label": "阅读偏好",
+              "items": [
+                "英文首访",
+                "手动中英文切换",
+                "明暗外观"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "label": "了解作者",
+      "modules": [
+        {
+          "id": "ideas",
+          "label": "经历和近况",
+          "leaves": [
+            {
+              "label": "三篇短文",
+              "items": [
+                "收集箱",
+                "回复率",
+                "AI 伙伴"
+              ]
+            },
+            {
+              "label": "在做的实验",
+              "items": [
+                "两个副本的不同经历"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "label": "了解作品",
+      "modules": [
+        {
+          "id": "sc",
+          "label": "Sidecar",
+          "leaves": [
+            {
+              "label": "截图与说明",
+              "items": [
+                "拟稿与设置",
+                "查看大图"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sm",
+          "label": "Harness",
+          "leaves": [
+            {
+              "label": "交互示例",
+              "items": [
+                "随手记",
+                "今日重点",
+                "支出与心愿"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "label": "联系",
+      "modules": [
+        {
+          "id": "links",
+          "label": "保持联系",
+          "leaves": [
+            {
+              "label": "GitHub 主页",
+              "items": [
+                "公开资料"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "read",
+      "from": "entry",
+      "to": "ideas",
+      "label": "阅读手记"
+    },
+    {
+      "id": "write",
+      "from": "ideas",
+      "to": "sc",
+      "label": "看侧栏"
+    },
+    {
+      "id": "try",
+      "from": "ideas",
+      "to": "sm",
+      "label": "试写备忘"
+    },
+    {
+      "id": "visit",
+      "from": "entry",
+      "to": "links",
+      "label": "联系作者"
+    }
+  ]
+}
